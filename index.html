@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЧЕКУШКА™ 0.25 PRO — Карманный формат великих решений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">Ч·25</span>
+        <span class="brand-text">
+          <strong>MAISON ЧЕКУШКА</strong>
+          <small>СЕРИЯ 0.25 PRO • 18+</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#anatomy">Анатомия</a>
+        <a href="#specs">Характеристики</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#stage-3d" class="btn btn-gold-outline btn-sm">Крутить 3D</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Интерактивный 3D-стенд -->
+    <section class="hero section" id="stage-3d">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            ПАРОДИЙНЫЙ 3D-ШОУРУМ • ФОРМ-ФАКТОР UNIBODY 250 МЛ
+          </div>
+
+          <h1 class="hero-title">
+            Чекушка <em>0.25 Pro</em>.<br />
+            Маленький корпус.<br />
+            Серьёзный разговор.
+          </h1>
+
+          <p class="hero-subtitle">
+            Идеально сбалансированный плоский силуэт из закалённого стекла, выверенный годами
+            народной эргономики. Помещается во внутренний карман пальто, не скатывается со стола и
+            оставляет завтрашнее утро полностью рабочим.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-val">0.25 л</span>
+              <span class="metric-label">Золотой стандарт</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">38 мм</span>
+              <span class="metric-label">Толщина профиля</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">99.4%</span>
+              <span class="metric-label">Ясность на утро</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-gold" id="hero-shake-btn">
+              Встряхнуть бутылку
+            </button>
+            <button type="button" class="btn btn-ghost" id="hero-cap-btn">
+              Открутить крышку
+            </button>
+          </div>
+
+          <p class="disclaimer-note">
+            * Шуточный дизайн-концепт и 3D-презентация (18+). Чрезмерное употребление вредит здоровью,
+            зато просмотр 3D-модели абсолютно безопасен и бесплатен.
+          </p>
+        </div>
+
+        <!-- 3D Сцена -->
+        <div class="viewer-shell">
+          <div class="viewer-topbar">
+            <div class="viewer-status">
+              <span class="live-dot"></span>
+              <span>WEBGL 3D • ТЯНИ МЫШКОЙ И КРУТИ</span>
+            </div>
+            <div class="viewer-badge-mono" id="viewer-skin-label">ИЗДАНИЕ: КЛАССИКА 0.25</div>
+          </div>
+
+          <div class="canvas-wrap" id="bottle-canvas-container">
+            <canvas id="bottle-canvas"></canvas>
+            <div class="canvas-hint" id="canvas-hint">
+              ЛКМ — вращать • Колёсико — зум • ПКМ — сдвиг
+            </div>
+          </div>
+
+          <div class="viewer-controls">
+            <div class="control-group">
+              <span class="control-label">Издание:</span>
+              <div class="chip-row">
+                <button type="button" class="chip active" data-skin="classic">Классика</button>
+                <button type="button" class="chip" data-skin="amber">Кедровая</button>
+                <button type="button" class="chip" data-skin="obsidian">Ночной люкс</button>
+              </div>
+            </div>
+
+            <div class="control-group control-actions">
+              <button type="button" class="chip-action active" id="btn-autorotate">
+                Автоповорот
+              </button>
+              <button type="button" class="chip-action" id="btn-cap">
+                Крышка
+              </button>
+              <button type="button" class="chip-action" id="btn-shake">
+                Пузырьки
+              </button>
+              <button type="button" class="chip-action" id="btn-explode">
+                Разбор слоёв
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Лента бегущих фактов -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>ГОСТ 0.25-PRO</span>
+        <span>•</span>
+        <span>ПЛОСКИЙ КАРМАННЫЙ ФОРМ-ФАКТОР</span>
+        <span>•</span>
+        <span>НЕ СКАТЫВАЕТСЯ С КАПОТА</span>
+        <span>•</span>
+        <span>БЕСКОЗЫРКА С ХРУСТОМ</span>
+        <span>•</span>
+        <span>КАРМАННЫЙ ДИПЛОМАТ</span>
+        <span>•</span>
+        <span>ИНДЕКС УТРЕННЕЙ БОДРОСТИ 9/10</span>
+        <span>•</span>
+        <span>ГОСТ 0.25-PRO</span>
+        <span>•</span>
+        <span>ПЛОСКИЙ КАРМАННЫЙ ФОРМ-ФАКТОР</span>
+        <span>•</span>
+        <span>НЕ СКАТЫВАЕТСЯ С КАПОТА</span>
+        <span>•</span>
+        <span>БЕСКОЗЫРКА С ХРУСТОМ</span>
+        <span>•</span>
+      </div>
+    </div>
+
+    <!-- Анатомия чекушки -->
+    <section class="section" id="anatomy">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">ИНЖЕНЕРНЫЙ РАЗБОР</span>
+          <h2 class="section-title">Анатомия легенды: почему форма имеет значение</h2>
+          <p class="section-desc">
+            Каждая деталь плоской бутылки 0.25 л оттачивалась десятилетиями — не ради пафоса,
+            а ради бескомпромиссного удобства.
+          </p>
+        </div>
+
+        <div class="anatomy-grid">
+          <article class="anatomy-card">
+            <div class="anatomy-num">01</div>
+            <h3>Плоский профиль «Фляжка»</h3>
+            <p>
+              Толщина всего 38 мм позволяет комфортно носить чекушку во внутреннем кармане куртки,
+              пиджака или даже в кармане джинсов. В отличие от круглой 0.5, не создаёт лишнего
+              силуэта и идеально ложится в ладонь.
+            </p>
+            <div class="anatomy-tag">Эргономика: 10 / 10</div>
+          </article>
+
+          <article class="anatomy-card">
+            <div class="anatomy-num">02</div>
+            <h3>Крышка с контрольным кольцом</h3>
+            <p>
+              Фирменный алюминиевый колпачок с мелкой боковой насечкой. Открывается за пол-оборота с
+              характерным благородным щелчком, не требуя штопора, зажигалки или ключей от квартиры.
+            </p>
+            <div class="anatomy-tag">Скорость доступа: 0.8 сек</div>
+          </article>
+
+          <article class="anatomy-card">
+            <div class="anatomy-num">03</div>
+            <h3>Утолщённое дно «Анти-крен»</h3>
+            <p>
+              Широкая овальная база толщиной 12 мм обеспечивает железобетонную устойчивость даже на
+              неровной скамейке, подоконнике или в походных условиях на природе.
+            </p>
+            <div class="anatomy-tag">Устойчивость: +300%</div>
+          </article>
+
+          <article class="anatomy-card">
+            <div class="anatomy-num">04</div>
+            <h3>Стекло с преломлением</h3>
+            <p>
+              Кристально прозрачные стенки с мягкими плечами не только красиво играют на солнце и в
+              3D-свете, но и позволяют мгновенно оценить остаток ресурса с точностью до миллилитра.
+            </p>
+            <div class="anatomy-tag">Оптический контроль</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Спецификации -->
+    <section class="section section-alt" id="specs">
+      <div class="container">
+        <div class="specs-layout">
+          <div class="specs-intro">
+            <span class="section-kicker">ТЕХНИЧЕСКИЙ ПАСПОРТ</span>
+            <h2 class="section-title">Сухие цифры великого формата</h2>
+            <p class="section-desc">
+              Никакой воды (ну ладно, 60% всё-таки вода). Только точные параметры, за которые
+              чекушку уважают от Калининграда до Владивостока.
+            </p>
+
+            <div class="pairing-box">
+              <h4>Рекомендуемые аксессуары (Pairing)</h4>
+              <ul>
+                <li><strong>Огурчик малосольный</strong> — базовый стандарт свежести</li>
+                <li><strong>Бородинский с салом</strong> — тяжёлая артиллерия на зиму</li>
+                <li><strong>Кола / тоник со льдом</strong> — для режима «долгий разговор»</li>
+                <li><strong>Хороший собеседник</strong> — обязательный системный модуль</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="specs-table-wrap">
+            <dl class="specs-list">
+              <div class="spec-row">
+                <dt>Номинальный объём</dt>
+                <dd>250 мл (ровно 5 стандартных стопок по 50)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Габариты корпуса</dt>
+                <dd>168 × 74 × 38 мм</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Материал шасси</dt>
+                <dd>Закалённое прозрачное стекло, IOR 1.52</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Механизм затвора</dt>
+                <dd>Винтовая крышка с накаткой и пломбой</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Температура подачи</dt>
+                <dd>+4°C … +8°C (охлаждение за 25 мин в морозилке)</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Совместимость</dt>
+                <dd>Внутренний карман, бардачок, рюкзак, портфель</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Риск потерять ключи</dt>
+                <dd>Снижен на 84% по сравнению с форматом 0.7 л</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Народные названия</dt>
+                <dd>Чекушка, четвертинка, «малышка», «на посошок»</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сравнение линеек -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">МАТРИЦА ФОРМАТОВ</span>
+          <h2 class="section-title">Почему 0.25 побеждает в повседневном сценарии</h2>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-vol">0.1 л</div>
+            <h3>Миньон «Пробник»</h3>
+            <p class="compare-sub">Только раздразнить аппетит</p>
+            <ul>
+              <li><span>Карманность</span><strong>10/10</strong></li>
+              <li><span>Хватит на двоих</span><strong>Нет</strong></li>
+              <li><span>Уровень драмы утром</span><strong>0%</strong></li>
+              <li><span>Статус в компании</span><strong>«Это сувенир?»</strong></li>
+            </ul>
+          </div>
+
+          <div class="compare-card featured">
+            <div class="featured-badge">ВЫБОР РЕДАКЦИИ</div>
+            <div class="compare-vol">0.25 л</div>
+            <h3>Чекушка Pro</h3>
+            <p class="compare-sub">Безупречный золотой баланс</p>
+            <ul>
+              <li><span>Карманность</span><strong>9.8/10</strong></li>
+              <li><span>Хватит на двоих</span><strong>В самый раз</strong></li>
+              <li><span>Уровень драмы утром</span><strong>Минимальный</strong></li>
+              <li><span>Статус в компании</span><strong>«Грамотный подход»</strong></li>
+            </ul>
+          </div>
+
+          <div class="compare-card">
+            <div class="compare-vol">0.5 л</div>
+            <h3>Классическая пол-литра</h3>
+            <p class="compare-sub">Серьёзная заявка на вечер</p>
+            <ul>
+              <li><span>Карманность</span><strong>4/10</strong></li>
+              <li><span>Хватит на двоих</span><strong>Да, с песнями</strong></li>
+              <li><span>Уровень драмы утром</span><strong>Средний</strong></li>
+              <li><span>Статус в компании</span><strong>«Ну, посидим»</strong></li>
+            </ul>
+          </div>
+
+          <div class="compare-card">
+            <div class="compare-vol">1.0 л</div>
+            <h3>Супертяж «Отпуск»</h3>
+            <p class="compare-sub">Только для большой компании</p>
+            <ul>
+              <li><span>Карманность</span><strong>0/10 (нужен пакет)</strong></li>
+              <li><span>Хватит на двоих</span><strong>Чересчур</strong></li>
+              <li><span>Уровень драмы утром</span><strong>Высокий</strong></li>
+              <li><span>Статус в компании</span><strong>«А завтра точно суббота?»</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивный калькулятор вечера -->
+    <section class="section section-alt" id="calculator">
+      <div class="container">
+        <div class="calc-box">
+          <div class="calc-left">
+            <span class="section-kicker">УМНЫЙ СИМУЛЯТОР</span>
+            <h2 class="section-title">Калькулятор душевного вечера</h2>
+            <p class="section-desc">
+              Укажите параметры встречи — алгоритм с точностью британских учёных рассчитает
+              коэффициент комфорта и вероятность позвонить бывшим.
+            </p>
+
+            <div class="calc-control">
+              <div class="calc-label-row">
+                <label for="calc-people">Сколько человек за столом</label>
+                <span class="calc-value" id="calc-people-val">2 чел.</span>
+              </div>
+              <input type="range" id="calc-people" min="1" max="6" value="2" />
+            </div>
+
+            <div class="calc-control">
+              <span class="calc-label-static">Повод встречи</span>
+              <div class="chip-row" id="calc-occasion">
+                <button type="button" class="chip active" data-occ="friday">Пятница после работы</button>
+                <button type="button" class="chip" data-occ="garage">Гаражный совет</button>
+                <button type="button" class="chip" data-occ="philosophy">Философия на кухне</button>
+                <button type="button" class="chip" data-occ="fishing">Рыбалка / шашлыки</button>
+              </div>
+            </div>
+
+            <div class="calc-control">
+              <span class="calc-label-static">Уровень закуски</span>
+              <div class="chip-row" id="calc-snack">
+                <button type="button" class="chip" data-snack="light">Сырок / огурец</button>
+                <button type="button" class="chip active" data-snack="normal">Бутерброды и салатик</button>
+                <button type="button" class="chip" data-snack="feast">Плотное горячее</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-right">
+            <div class="calc-result-card">
+              <div class="calc-result-top">ПРОГНОЗ ПО ФОРМАТУ 0.25</div>
+              <div class="calc-big-stat" id="calc-verdict-title">Идеальная дозировка</div>
+              <p class="calc-verdict-desc" id="calc-verdict-desc">
+                По 125 мл на брата — ровно столько, чтобы развязать душевную беседу про жизнь и
+                смысл бытия, но в 23:00 спокойно разойтись по домам.
+              </p>
+
+              <div class="calc-bars">
+                <div class="bar-item">
+                  <div class="bar-head">
+                    <span>Индекс дипломатии</span>
+                    <strong id="bar-diplomacy-val">94%</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="bar-diplomacy" style="width: 94%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-head">
+                    <span>Шанс встать по будильнику</span>
+                    <strong id="bar-morning-val">96%</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" id="bar-morning" style="width: 96%"></div></div>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-head">
+                    <span>Риск написать бывшей / начальнику</span>
+                    <strong id="bar-risk-val">3%</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill bar-fill-warn" id="bar-risk" style="width: 3%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="section-kicker">ОТВЕТЫ НА ВОПРОСЫ</span>
+          <h2 class="section-title">Часто спрашивают про 0.25</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Почему этот сайт выглядит как презентация нового iPhone или люкс-бренда?</summary>
+            <p>
+              Потому что даже шуточный проект должен быть сделан красиво. Это демонстрация того,
+              как любую идею (от локальной кофейни до самой обычной бутылки) можно подать стильно,
+              с объёмной 3D-сценой и живым интерактивом.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Бутылку правда можно крутить и разбирать в реальном времени?</summary>
+            <p>
+              Да! Это не видео и не GIF-картинка, а полноценная 3D-модель на движке Three.js (WebGL)
+              с физическим стеклянным шейдером, жидкостью внутри, пузырьками при встряхивании,
+              анимацией откручивания крышки и режимом разбора на слои.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Откуда взялось слово «чекушка»?</summary>
+            <p>
+              Исторически мерой объёма на Руси была «чекушка» — четверть штофа или сороковая часть
+              ведра (около 0.25–0.3 л), а плоская форма закрепилась как самая удобная для ношения
+              в кармане верхней одежды.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Можно ли переделать такой же 3D-концепт под реальный продукт или заведение?</summary>
+            <p>
+              Конечно. Вместо бутылки 0.25 сюда можно поставить стаканчик фирменного кофе, круассан,
+              баночку зерна, флакон парфюма или логотип любого заведения — получится мощная вау-фишка
+              для сайта.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MAISON ЧЕКУШКА™ 0.25</strong>
+        <p>Шуточный 3D-концепт-лендинг • Сделано на Three.js + WebGL</p>
+      </div>
+      <div class="footer-right">
+        <span>18+ • Чрезмерное употребление алкоголя вредит вашему здоровью.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js r147 (глобальные скрипты работают и с localhost, и при открытии файла) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="bottle3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
